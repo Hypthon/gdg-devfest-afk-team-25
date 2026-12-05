@@ -95,3 +95,11 @@ Gemini 전송 테스트는 mock이며 실제 API 키로 모델 호출을 검증�
 - GitHub 수집에는 Gemini 키가 필요하지 않습니다. Gemini 키가 없으면 실제 활동 숫자와 원문 발췌·역할 후보를 제공하며 AI가 심층 분석했다고 표시하지 않습니다.
 - 선택적으로 서버 `.env`에 `GITHUB_TOKEN`을 설정하면 GitHub 조회 한도를 늘릴 수 있습니다. 토큰은 브라우저로 보내지 않습니다. 서버 운영자의 토큰으로 비공개 저장소를 가져오는 것은 차단합니다.
 - 불러온 GitHub 원문은 수정할 수 없습니다. 본인 설명은 개인 메모 또는 확인 대화로 덧붙일 수 있고, 새로 가져오면 기존 GitHub 자료 묶음을 교체합니다.
+
+## Vercel 배포
+
+이 저장소를 Vercel에 가져오면 `vercel.json`의 Vite 빌드와 Node API 함수가 함께 배포됩니다. 로컬/Cloud Run의 실행 경로는 `server/index.ts`, Vercel API 진입점은 `api/index.ts`이며 공통 Express 앱은 `server/app.ts`입니다.
+
+프로젝트 환경변수에 `GEMINI_API_KEY`, 선택적으로 `GEMINI_MODEL`과 `GITHUB_TOKEN`을 설정하세요. 키 없이도 실제 GitHub 활동 수집과 발췌 체험은 사용할 수 있습니다. `.env`는 Git과 배포 업로드에서 제외됩니다.
+
+Vercel 함수의 요청 본문 크기 제한으로 대용량 문서 업로드는 실패할 수 있습니다. 텍스트 붙여넣기 또는 더 작은 파일을 사용하거나, 큰 문서 처리가 필요한 경우 Docker/Cloud Run 실행 방식을 사용하세요.
