@@ -1,5 +1,5 @@
 import type { Source, Context } from './model';
-export const exampleContext: Context = { title: '캠퍼스 길찾기 서비스 개선', type: '대학 수업', url: '' };
+export const exampleContext: Context = { title: '캠퍼스 길찾기 서비스 개선', type: '학교 수업', url: '' };
 export function exampleSources(): Source[] {
   return [
     { id: 'example-brief', name: '수업 과제 안내.md', kind: '과제 안내', isExample: true, content: '체험용 가상 자료입니다.\nHCI 팀 프로젝트: 캠퍼스 길찾기 서비스 개선\n요구사항: 사용자 관찰을 바탕으로 문제를 정의하고 프로토타입을 제작한다. 중간 피드백 이후 수정 내용과 사용성 테스트 결과를 보고서에 남긴다.\n팀 결과물과 개인이 담당한 작업을 구분해 작성한다.' },

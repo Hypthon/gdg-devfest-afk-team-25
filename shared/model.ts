@@ -11,7 +11,8 @@ export const sourceSchema = z.object({
 });
 export const contextSchema = z.object({
   title: z.string().max(150), url: z.string().max(2000),
-  type: z.enum(['해커톤', '대학 수업', '팀 프로젝트']),
+  type: z.preprocess(value => value === '대학 수업' ? '학교 수업' : value,
+    z.enum(['해커톤', '학교 수업', '팀 프로젝트', '개인 프로젝트'])),
 });
 export const questionSchema = z.object({
   id: z.string().max(100), kind: z.enum(['role', 'decision', 'verification', 'understanding']),
