@@ -20,6 +20,12 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* A quieter workspace: one reading column and restrained supporting UI. */
+.example-gallery{margin-top:18px;border-top:1px solid var(--border);padding-top:16px}
+.example-gallery summary{cursor:pointer;font-size:.82rem;color:#57637d;line-height:1.8}
+.example-gallery summary>span{font-size:.7rem;color:#8a91a0;margin-left:8px}
+.example-case{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;width:100%;padding:16px 0;border-bottom:1px solid #eef0f4}
+.example-case strong{font-size:.83rem;font-weight:550;color:#445372}.example-case small{display:block;font-size:.77rem;color:#7b8496;line-height:1.8;margin-top:5px}
+.example-case:hover:not(:disabled){background:#fafbfe}.example-case svg{color:#9aa6c0}.example-gallery>p{font-size:.7rem;color:#8992a3;margin-top:12px;line-height:1.8}
 :root{background:#fafafa;--blue:#4059cc;--blue-dark:#3048b6;--border:#e8e9ed;--muted:#737986}
 .sidebar{width:208px;padding:28px 16px;background:#fff}
 .brand{margin:0 10px 38px;font-size:1.6rem}

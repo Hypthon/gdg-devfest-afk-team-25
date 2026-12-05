@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, BookOpen, Check, CheckCheck, ChevronDown, ChevronRight, CircleHelp, Clipboard, Clock3, Download, FileCheck2, FilePlus2, FileText, FolderOpen, Layers3, Link2, LoaderCircle, MessageCircle, MoreHorizontal, Pencil, Plus, Quote, RotateCcw, ShieldCheck, Sparkles, Upload, X } from 'lucide-react';
 import { basisNames, categoryNames, safeUrl, sourceKinds, toMarkdown, type AnalysisResponse, type Answer, type Claim, type Context, type Question, type Source } from '../shared/model';
-import { exampleContext, exampleSources } from '../shared/examples';
+import { exampleCases } from '../shared/examples';
 import { GitHubImport, GitHubActivity } from './GitHubImport';
 import type { GitHubReport } from '../shared/github';
 import { toPortfolioMarkdown } from '../shared/portfolio';
@@ -98,11 +98,11 @@ function App() {
     if (sources.length && !window.confirm('현재 탭의 작업을 비우고 새로 시작할까요? 필요한 카드는 먼저 내보내주세요.')) return;
     controller.current?.abort(); setContext(blankContext); setSources([]); setResult(null); setAnswers([]); setStep('sources'); setEdited([]); setError(''); setAnswerText('');
   }
-  function loadExample() {
+  function loadExample(id: keyof typeof exampleCases) {
     if (busy) return;
     if (sources.length && !window.confirm('현재 자료를 체험용 자료로 바꿀까요?')) return;
-    setContext(exampleContext); setSources(exampleSources()); setResult(null); setAnswers([]); setEdited([]); setError(''); setExpandedSource(null);
-    setToast('체험용 과제 안내·초안·피드백·최종본을 불러왔어요.');
+    const selected = exampleCases[id]; setContext(selected.context); setSources(selected.sources()); setResult(null); setAnswers([]); setEdited([]); setError(''); setExpandedSource(null);
+    setStep('sources'); setToast(selected.title + ' 가상 사례를 불러왔어요. 실제 성과로 사용하지 마세요.');
   }
   function addText() {
     if (!sourceForm.name.trim() || !sourceForm.content.trim()) return;
@@ -209,7 +209,7 @@ function App() {
             <section className="panel sources-panel"><div className="section-heading"><span className="section-icon"><Layers3 size={19}/></span><div><h2>자료 추가</h2><p>과제, 작업물, 피드백을 자유롭게 추가하세요.</p></div><span className="source-count">{sources.length}<span> / 8</span></span></div>
               <div className={`dropzone ${dragging ? 'dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={e => { e.preventDefault(); setDragging(false); upload(e.dataTransfer.files); }}><div className="upload-icon"><Upload size={24}/></div><h3>파일을 놓거나 텍스트를 붙여넣으세요</h3><p>PDF · DOCX · TXT · MD · CSV</p><div className="drop-actions"><button className="button secondary small" disabled={!!busy || sources.length >= 8} onClick={() => fileRef.current?.click()}><FilePlus2 size={16}/>파일 선택</button><button className="button ghost small" disabled={!!busy || sources.length >= 8} onClick={() => setModal(true)}><Clipboard size={15}/>텍스트 붙여넣기</button></div><span className="file-types">PDF · DOCX · TXT · MD · CSV / 파일당 5MB</span><input ref={fileRef} className="sr-only" aria-label="자료 파일 업로드" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv" onChange={e => e.target.files && upload(e.target.files)}/></div>
               {sources.length > 0 && <div className="source-list">{sources.map(s => <article className="source-item" key={s.id}><div className="source-row"><span className="file-icon"><FileText size={19}/></span><div className="source-name"><strong>{s.name}</strong><small>{s.content.length.toLocaleString()}자{ s.isExample ? ' · 체험용 가상 자료' : ''}</small></div><div className="kind-select"><select aria-label={`${s.name} 자료 종류`} disabled={!!busy || s.kind === 'GitHub 협업 기록'} value={s.kind} onChange={e => setSources(old => old.map(x => x.id === s.id ? { ...x, kind: e.target.value as Source['kind'] } : x))}>{sourceKinds.map(k => <option key={k}>{k}</option>)}</select><ChevronDown size={13}/></div><button className="icon-button" aria-label={`${s.name} 내용 확인`} title="내용 확인" disabled={!!busy} onClick={() => setExpandedSource(expandedSource === s.id ? null : s.id)}><ChevronDown size={17}/></button><button className="icon-button remove" aria-label={`${s.name} 삭제`} title="자료 삭제" disabled={!!busy} onClick={() => setSources(old => old.filter(x => x.id !== s.id))}><X size={16}/></button></div>{expandedSource === s.id && <textarea className="source-editor" aria-label={`${s.name} 원문 편집`} placeholder="자료의 원문을 입력해주세요" maxLength={30000} value={s.content} readOnly={s.kind === 'GitHub 협업 기록'} disabled={!!busy} onChange={e => setSources(old => old.map(x => x.id === s.id ? { ...x, content: e.target.value } : x))}/>}</article>)}</div>}
-              <div className="example-box"><span className="example-spark"><Sparkles size={18}/></span><div><strong>먼저 가볍게 경험해보세요</strong><p>수업 과제의 초안·피드백·최종본이 준비되어 있어요.</p></div><button className="button example-button small" onClick={loadExample} disabled={!!busy}>예시 자료 불러오기</button></div>
+              <details className="example-gallery"><summary>예시로 먼저 체험하기 <span>체험용 가상 사례 3가지</span></summary><div>{(Object.keys(exampleCases) as (keyof typeof exampleCases)[]).map(id => <button key={id} className="example-case" disabled={!!busy} onClick={() => loadExample(id)}><span><strong>{exampleCases[id].title} 예시</strong><small>{exampleCases[id].description}</small></span><ChevronRight size={17}/></button>)}</div><p>모든 수치와 작업 내용은 시연을 위한 가상 자료예요.</p></details>
               <div className="source-footer"><ShieldCheck size={14}/><span>파일은 텍스트 추출 후 서버에 저장하지 않아요. 분석 시 추출한 내용이 Gemini로 전송됩니다.</span></div>
             </section>
             <div className="primary-action"><p>{sources.length ? <><strong>{sources.length}개 자료</strong> · {totalChars.toLocaleString()}자 준비됨</> : '자료 하나만 있어도 시작할 수 있어요.'}</p><button className="button primary" disabled={!sources.length || !!busy || totalChars > 100000} onClick={() => run()}><Sparkles size={18}/>{busy === 'analysis' ? '포트폴리오 작성 중…' : '포트폴리오 초안 만들기'}</button></div>
