@@ -28,6 +28,8 @@ export function toPortfolioMarkdown(analysis: Analysis, context: Context, source
       `- 작성 PR: ${unavailable.includes('pulls') ? '조회 불가' : m.authoredPRs + '건 (병합 ' + m.mergedPRs + '건)'}`,
       `- 리뷰: ${unavailable.includes('reviews') ? '조회 불가' : m.reviewEvents + '회 / PR ' + m.reviewedPRs + '건'}`,
       `- 변경 파일: ${unavailable.includes('details') ? '조회 불가' : '상세 조회한 개인 커밋 ' + report.coverage.detailsLoaded + '건에서 고유 파일 ' + m.filesChanged + '개'}`,
+      `- 조회 표본: 팀 커밋 ${report.coverage.commitsScanned}건 · PR ${report.coverage.prsScanned}건 · 리뷰 대상 PR ${report.coverage.reviewPRsScanned}건 · 이슈 ${report.coverage.issuesScanned}건`,
+      ...report.warnings.map(warning => `- 수집 제한: ${clean(warning)}`),
       '※ 위 수치는 수집 범위 내 활동 지표입니다. 커밋 수나 변경량을 프로젝트 전체 기여율·품질로 해석하지 않습니다.');
   }
   const urls = new Set<string>();
