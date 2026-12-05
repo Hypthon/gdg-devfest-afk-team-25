@@ -1,0 +1,292 @@
+[
+  {
+    "name": "멋쟁이사자처럼 대학 13기 중앙 해커톤",
+    "date": "8/25~26",
+    "people": "약 1,500명·250여 팀",
+    "kind": "실참가·주최자 발표",
+    "git": "B: 대학 챕터의 중앙 해커톤 저장소 규칙·실제 저장소",
+    "refs": [
+      "https://www.youtube.com/watch?v=KUBsbkcex1o",
+      "https://github.com/Likelion-Yonsei-13th"
+    ],
+    "note": "54개 대학. 참가자 전체를 Git 계정 보유자로 간주하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "구름톤 유니브 시즌톤",
+    "date": "9/6~7 예선, 9/20 본선",
+    "people": "약 600명; 본선 계획 120명",
+    "kind": "600명 종료 회고 / 120명 계획",
+    "git": "B: 2025_SEASONTHON 팀 저장소 다수",
+    "refs": [
+      "https://kr.linkedin.com/posts/jasonkim1006_%EC%B4%88%EB%8C%80%ED%95%B4%EC%A3%BC%EC%85%94%EC%84%9C-%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4-activity-7376423716710305792-B7hF",
+      "https://github.com/9oormthon-univ",
+      "https://kr.linkedin.com/posts/huichan-seo-443173265_2025-%EC%8B%9C%EC%A6%8C%ED%86%A4-%EC%8A%A4%ED%8F%B0%EC%84%9C%EC%89%BD-activity-7355573175268642817-1YiI"
+    ],
+    "note": "예선·본선을 1개 행사로 계산. 600+120으로 합산하지 않음. 600명은 공개 종료 회고 기준이며 명부 감사 아님.",
+    "group": "해커톤"
+  },
+  {
+    "name": "DIVE 2025",
+    "date": "8/23~24",
+    "people": "307명",
+    "kind": "공공기관 성과자료",
+    "git": "B: 참가팀 실제 분석·코드 저장소",
+    "refs": [
+      "https://clik.nanet.go.kr/clikr-collection/policyinfo/212/1051/2026/CLIKC1071710435484095_attach_1.pdf",
+      "https://github.com/scnelMG/2025-dive-hackerton-BNK",
+      "https://www.mt.co.kr/policy/2025/08/22/2025082217280265898"
+    ],
+    "note": "545명 신청·333명 선발 보도와 구분. 2026 업무자료의 2025 실적 307명 사용. 국내 개최이며 외국인 포함.",
+    "group": "해커톤"
+  },
+  {
+    "name": "JUNCTION ASIA 2025",
+    "date": "8/22~24",
+    "people": "200여 명",
+    "kind": "주관기관 종료 보고",
+    "git": "C: 참가자 후기의 GitHub 제출 요건(업스테이지 트랙)",
+    "refs": [
+      "https://aif1.postech.ac.kr/kor/support/performance-guide.do?article.offset=30&articleLimit=10&articleNo=99&mode=view",
+      "https://bmask.tistory.com/72"
+    ],
+    "note": "주관기관 공고 300명과 종료 보고 200명 혼재. 종료 보고 우선. Git 근거는 참가자 보고이며 전 트랙 의무 여부 미확인.",
+    "group": "해커톤"
+  },
+  {
+    "name": "동국대학교 X-THON 2025",
+    "date": "11/22~23",
+    "people": "13개 팀 링크 목록; 인원 미공개",
+    "kind": "팀 링크 목록",
+    "git": "A: 공식 조직의 공개 저장소 운영 명시",
+    "refs": [
+      "https://github.com/X-thon-2025"
+    ],
+    "note": "팀 목록 1~13 확인. 별도 Team0 저장소는 운영·예시 가능성이 있어 참가팀 합산 제외. 팀당 인원으로 사람 수 추정하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "제6회 PNU 창의융합SW해커톤",
+    "date": "2025년, 최종 결과 10월 게시",
+    "people": "21팀·97명 지원",
+    "kind": "지원자 수",
+    "git": "B: 공식 행사 GitHub Classroom 저장소",
+    "refs": [
+      "https://his.pusan.ac.kr/bbs/swedu/6920/1743469/artclView.do",
+      "https://github.com/2025-PNU-SW-Hackathon/PNUSW-2025-08"
+    ],
+    "note": "97명은 지원자 수이므로 실참가 합계 제외. 수개월 프로젝트를 1회로 계산.",
+    "group": "해커톤"
+  },
+  {
+    "name": "SUMTECH Hackathon 2025",
+    "date": "10/30~31",
+    "people": "85명",
+    "kind": "대학 주관기관 보고",
+    "git": "B: 해당 행사 출품 저장소",
+    "refs": [
+      "https://computer.hanyang.ac.kr/news/outside.php?category=&code=outside&idx=810&ptype=view",
+      "https://github.com/R2525/Air_Sumtech2025"
+    ],
+    "note": "10개 대학. 저장소의 자체 수상 표기는 기관 기사와 다르므로 수상 등급은 근거로 쓰지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "블레이버스 MVP 개발 해커톤",
+    "date": "2월; 팀 개발 2/9~19",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: 2025 행사명·기간이 적힌 참가팀 조직",
+    "refs": [
+      "https://github.com/Blaybus-Haertz",
+      "https://www.blaybus.com/activities/420/landing"
+    ],
+    "note": "시즌2와 별개. 시즌2는 이 보고서에서 Git 근거 미확인 후보로 남김.",
+    "group": "해커톤"
+  },
+  {
+    "name": "DND 해커톤 2025",
+    "date": "5월",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: 참가팀 frontend 저장소와 2025 참가 이력",
+    "refs": [
+      "https://github.com/DND-HACKATHON-Teamplay/frontend",
+      "https://github.com/holdn2",
+      "https://event-us.kr/dndacademy/event/101920"
+    ],
+    "note": "DND 기수별 장기 프로젝트 데모데이와 별개로 처리.",
+    "group": "해커톤"
+  },
+  {
+    "name": "SOPT 36기 솝커톤",
+    "date": "5월",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: SOPT-all 36-SOPKATHON 저장소",
+    "refs": [
+      "https://github.com/SOPT-all/36-SOPKATHON-SERVER-iOS1",
+      "https://github.com/hyeeum"
+    ],
+    "note": "SOPT 전체 회원 수를 행사 참가자 수로 대체하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "SOPT 37기 솝커톤",
+    "date": "11/22~23",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: SOPT-all 37-SOPKATHON 저장소",
+    "refs": [
+      "https://github.com/SOPT-all/37-SOPKATHON-SERVER-WEB3",
+      "https://blog.rlarbdlf222.workers.dev/blog/tistory-64/"
+    ],
+    "note": "봄 행사와 다른 회차이므로 별도 1회.",
+    "group": "해커톤"
+  },
+  {
+    "name": "UNDP Data Dive 2025",
+    "date": "6~11월",
+    "people": "미공개; 팀당 2~4명",
+    "kind": "팀 구성 규정",
+    "git": "A: 주최기관이 비공개 GitHub 코드·README 제출 의무 명시",
+    "refs": [
+      "https://www.undp.org/ko/policy-centre/seoul/events/2025-undp-data-dive-haekeoton"
+    ],
+    "note": "대한민국 거주자 대상. 온라인·장기 개발형 포함. 공개 저장소만 지원하는 MVP에서는 즉시 접근 불가. 수상 3팀을 전체 참가팀으로 오인하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "새싹 SeSAC 해커톤 2025",
+    "date": "10~12월",
+    "people": "921명 접수; 플랫폼 923명 표시",
+    "kind": "접수/플랫폼 지표",
+    "git": "A/B: GitHub 기획서 게시 규칙·실제 참가팀 저장소",
+    "refs": [
+      "https://news.nate.com/view/20251127n35121",
+      "https://discuss.pytorch.kr/t/2025-sesac-11-7/7975",
+      "https://github.com/AhcoForever/2025-sessac-tour"
+    ],
+    "note": "접수와 실제 완주 인원 구분. 921·923 차이 미해소이므로 실참가 합계 제외.",
+    "group": "해커톤"
+  },
+  {
+    "name": "K-HTML 해커톤 2025",
+    "date": "8/29~30",
+    "people": "모집 25팀·팀당 최대 4명",
+    "kind": "모집 정원",
+    "git": "B: 코드·README·발표 PDF가 함께 있는 출품 저장소",
+    "refs": [
+      "https://www.khu.ac.kr/news_kor/user/webzine/gType.do?wcId=3891",
+      "https://www.code-c.kr/post/contest/529731",
+      "https://github.com/Couque-d-Asse/Backend"
+    ],
+    "note": "최대 정원 계산 100명은 실제 참가자 수가 아님. 개발 결과물과 문서가 함께 Git에 남는 직접 사례.",
+    "group": "해커톤"
+  },
+  {
+    "name": "구름톤 in JEJU 15기",
+    "date": "9/24~26",
+    "people": "미공개; 사례 팀 5명",
+    "kind": "개별 팀 사례",
+    "git": "B: 참가 후기에서 연결한 프로젝트 GitHub 조직",
+    "refs": [
+      "https://kenco.tistory.com/147",
+      "https://github.com/jeju-goormthon"
+    ],
+    "note": "행사 전체 인원은 계산하지 않음. 구름톤 유니브 시즌톤과 별개 프로그램.",
+    "group": "해커톤"
+  },
+  {
+    "name": "구름톤 in JEJU 16기",
+    "date": "12/2~5",
+    "people": "모집 30명",
+    "kind": "참가자 후기의 모집 정원",
+    "git": "B: 참가자의 실제 프로젝트 저장소",
+    "refs": [
+      "https://dani1552.tistory.com/89",
+      "https://github.com/goormthon-jeju-16/dormung-fe"
+    ],
+    "note": "30명은 공식 완료 명부가 아니므로 합계 제외.",
+    "group": "해커톤"
+  },
+  {
+    "name": "Ne(o)rdinary 해커톤 8회",
+    "date": "5월",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: 참가 후기·팀 저장소 조직",
+    "refs": [
+      "https://turtle0204.tistory.com/entry/너디너리-해커톤-O조라고-냉집사-cors의-지옥편",
+      "https://github.com/nerdinary-hackathon-8th"
+    ],
+    "note": "CMC+UMC 행사. UMC 자체 해커톤과 동일시하지 않음. 이 조직은 참가팀 조직이며 전체 행사 조직으로 간주하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "멋쟁이사자처럼 13기 4호선톤",
+    "date": "11월",
+    "people": "미공개",
+    "kind": "미확인",
+    "git": "B: 2025 행사명과 팀원이 적힌 출품 저장소",
+    "refs": [
+      "https://github.com/line4-hackathon/tomolow-be",
+      "https://github.com/oroi2009/SilverNavi-Backend"
+    ],
+    "note": "팀 번호 최대값으로 전체 팀 수·참가자 수를 역산하지 않음.",
+    "group": "해커톤"
+  },
+  {
+    "name": "경기 기후 바이브코딩 해커톤",
+    "date": "12/13",
+    "people": "100명 이상·60개 이상 배포",
+    "kind": "행사 운영사 사례 보고",
+    "git": "C: 운영사가 GitHub+Vercel 배포 과정 명시",
+    "refs": [
+      "https://www.second-team.com/hackathon/climate-gg"
+    ],
+    "note": "공개 팀 저장소 명단은 미확인. 청소년·일반인·어르신 등 포함하므로 대학생·주니어 타깃 인구와 다름.",
+    "group": "해커톤"
+  },
+  {
+    "name": "SW중심대학 디지털 경진대회 2025",
+    "date": "7~8월",
+    "people": "전체 1,119명; SW부문 240명·58팀",
+    "kind": "참가 대학 보고",
+    "git": "B: 출전팀 PillTip 공개 프로젝트",
+    "refs": [
+      "https://www.ajou.ac.kr/sw/introduction/community.do?articleNo=352892&mode=view",
+      "https://github.com/GiyunKim00",
+      "https://github.com/PillTipKR/PillTip"
+    ],
+    "note": "전체 1,119명에는 AI부문 포함. 좁은 Git 프로젝트 규모 비교에는 SW부문 240명만 사용. 본선 52명을 다시 더하지 않음.",
+    "group": "장기 개발·기여 프로그램"
+  },
+  {
+    "name": "오픈소스 컨트리뷰션 아카데미 참여형 2025",
+    "date": "7/12~11/1",
+    "people": "315명 선발·15개 과제",
+    "kind": "주관기관 선발 인원",
+    "git": "A: 실제 오픈소스 기여 활동 프로그램",
+    "refs": [
+      "https://www.nipa.kr/home/4-4-1/16208",
+      "https://www.nipa.kr/home/2-1/16130"
+    ],
+    "note": "983명 지원·315명 선발·발대식 멘토 포함 320여 명을 구분. 15개 과제를 행사 15회로 세지 않음. 수료 인원 미확인.",
+    "group": "장기 개발·기여 프로그램"
+  },
+  {
+    "name": "오픈소스 개발자대회 2025",
+    "date": "5~11월",
+    "people": "미확인",
+    "kind": "미확인",
+    "git": "A/B: 공식 Git 활동 평가 안내·실제 오픈소스 출품",
+    "refs": [
+      "https://www.oss.kr/pages/10/189?page=4&pageSize=10&searchKeyword=&searchType=",
+      "https://aisw.kau.ac.kr/pages/student_02.php?mode=read&seq=342",
+      "https://oss.kr/"
+    ],
+    "note": "누적 18~20년 참가 규모를 2025 단년 실적으로 사용하지 않음.",
+    "group": "장기 개발·기여 프로그램"
+  }
+]
