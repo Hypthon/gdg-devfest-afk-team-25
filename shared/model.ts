@@ -1,10 +1,13 @@
 import { z } from 'zod';
+import { githubReportSchema } from './github';
 
-export const sourceKinds = ['과제 안내', '초안', '최종 결과물', '피드백', '개인 메모', '기타'] as const;
+export const sourceKinds = ['과제 안내', '초안', '최종 결과물', '피드백', '개인 메모', 'GitHub 협업 기록', '기타'] as const;
 export const sourceSchema = z.object({
   id: z.string().min(1).max(100), name: z.string().min(1).max(150),
   kind: z.enum(sourceKinds), content: z.string().min(1).max(30000),
   isExample: z.boolean().optional(),
+  url: z.string().url().max(2000).optional(),
+  github: githubReportSchema.optional(),
 });
 export const contextSchema = z.object({
   title: z.string().max(150), url: z.string().max(2000),
@@ -93,7 +96,7 @@ export function toMarkdown(analysis: Analysis, context: Context, sources: Source
       `상태: ${basisNames[claim.basis]}${edited.includes(claim.id) ? ' · 사용자 수정(연결된 원문과 재대조 필요)' : ''}`);
     for (const e of claim.evidence) {
       const source = sources.find(s => s.id === e.sourceId);
-      if (source) parts.push(`근거: ${md(source.name)}\n> ${md(e.quote).replace(/\n/g, '\n> ')}`);
+      if (source) parts.push(`근거: ${md(source.name)}${source.url && safeUrl(source.url) ? ` · ${safeUrl(source.url)}` : ''}\n> ${md(e.quote).replace(/\n/g, '\n> ')}`);
     }
   }
   parts.push('\n## 더 확인할 것', ...analysis.uncertainties.map(s => `- ${md(s)}`));
@@ -105,5 +108,16 @@ export function toMarkdown(analysis: Analysis, context: Context, sources: Source
   }
   parts.push('\n## 원본 자료', ...sources.map(s => `- ${md(s.name)} (${s.kind})`),
     '\n※ 원문 연결은 자료에 해당 문구가 있다는 뜻이며 개인 기여나 주장의 진실성을 검증하지 않습니다. 본인 진술과 미확인 내용을 구분해 사용하세요.');
+  for (const s of sources.filter(s => s.github)) {
+    const r = s.github!;
+    const quantity = (section: string, n: number, unit: string) => r.coverage.unavailable?.includes(section) ? '조회 불가' : `${n}${unit}`;
+    parts.push('\n## GitHub 활동 집계', `- 저장소: ${r.url}\n- 대상 계정: ${md(r.username)}\n- 브랜치: ${md(r.branch)}\n- 기간(UTC): ${md(r.since || '제한 없음')} ~ ${md(r.until || '제한 없음')}\n- 수집 시각: ${md(r.collectedAt)}`,
+      `- 수집 범위 내 개인 커밋: ${r.metrics.personalCommits} / 팀 커밋 ${r.metrics.teamCommits} (${r.metrics.commitShare === null ? '비율 계산 불가' : r.metrics.commitShare + '%'})\n- 작성 PR ${quantity('pulls', r.metrics.authoredPRs, '건')}, 그중 병합 ${quantity('pulls', r.metrics.mergedPRs, '건')}\n- 리뷰 제출 ${quantity('reviews', r.metrics.reviewEvents, '회')} / PR ${quantity('reviews', r.metrics.reviewedPRs, '건')}\n- 작성 이슈 ${quantity('issues', r.metrics.authoredIssues, '건')}`,
+      r.coverage.unavailable?.includes('details') ? '- 커밋 상세 정보 조회 실패: 변경량·파일 수 확인 불가' : `- 상세 수집한 커밋 ${r.coverage.detailsLoaded}건에서 +${r.metrics.additions} / -${r.metrics.deletions}줄, 고유 변경 파일 ${r.metrics.filesChanged}개`,
+      `- 팀 커밋 조회 ${r.coverage.commitsScanned}건 · PR 조회 ${r.coverage.prsScanned}건 · 리뷰 대상 PR ${r.coverage.reviewPRsScanned}건 · 이슈 조회 ${r.coverage.issuesScanned}건`,
+      ...r.warnings.map(w => `- 제한: ${md(w)}`),
+      '\n※ 커밋 비중과 변경 줄 수는 코드 활동 지표이며 프로젝트의 전체 기여율·품질·개인 역량을 뜻하지 않습니다. 역할은 기록에서 추정한 후보이며 본인 확인이 필요합니다.');
+    if (r.records.length) parts.push('\n## GitHub 작업 근거 링크', ...r.records.filter(record => safeUrl(record.url)).map(record => `- [${md(record.type)}] ${md(record.title)} · ${md(record.date)}\n  ${safeUrl(record.url)}`));
+  }
   return parts.join('\n\n');
 }

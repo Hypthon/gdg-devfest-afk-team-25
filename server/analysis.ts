@@ -9,9 +9,17 @@ export function extractiveAnalysis(input: AnalysisInput): Analysis {
   const { sources, context, answers } = input;
   const claims: Analysis['claims'] = [];
   const candidateSources = sources.filter(s => !['과제 안내', '피드백'].includes(s.kind));
+  const githubSummary = sources.find(s => s.github);
+  if (githubSummary?.github) {
+    const quote = githubSummary.content.split('\n').find(line => line.startsWith('수집 범위 내 개인 일반 커밋'))!;
+    if (quote) claims.push({ id: 'claim-github-metrics', category: 'result', text: quote, basis: 'source', evidence: [{ sourceId: githubSummary.id, quote }] });
+    const area = githubSummary.content.split('\n').find(line => line.startsWith('파일 경로 기반 역할 후보'))?.slice(0, 1200);
+    if (area) claims.push({ id: 'claim-github-role', category: 'role', text: area, basis: 'unconfirmed', evidence: [{ sourceId: githubSummary.id, quote: area }] });
+  }
   for (const source of (candidateSources.length ? candidateSources : sources).slice(0, 4)) {
     const quote = pick(source, /문제|변경|수정|구현|테스트|결과|개발|설계|완성/).slice(0, 1200);
-    const category = source.kind === '초안' ? 'action' : source.kind === '개인 메모' ? 'role' : 'result';
+    if (source.github) continue;
+    const category = source.kind === '초안' || source.kind === 'GitHub 협업 기록' ? 'action' : source.kind === '개인 메모' ? 'role' : 'result';
     claims.push({ id: `claim-${claims.length + 1}`, category, text: quote,
       basis: 'source', evidence: [{ sourceId: source.id, quote }] });
   }
@@ -25,6 +33,10 @@ export function extractiveAnalysis(input: AnalysisInput): Analysis {
     text: firstAnswer ? `방금 설명한 담당 작업에서 다른 방법 대신 그 방식을 선택한 이유는 무엇인가요? 비교한 대안과 판단 기준을 설명해주세요.` : '자료의 작업 방식이나 수정안은 왜 선택했나요? 다른 대안과 비교한 기준을 설명해주세요.',
     reason: firstAnswer ? `본인이 설명한 담당 범위에서 선택의 이유를 더 구체화합니다. 원문 발췌만으로 이유를 확정하지 않습니다.` : '자료에 기록된 행동과 개인의 선택 이유는 구분해서 확인해야 합니다.',
     sourceId: changedSource.id, quote };
+  if (!claims.length) {
+    const quote = sources[0].content.slice(0, 1200);
+    claims.push({ id: 'claim-1', category: 'action', text: quote, basis: 'source', evidence: [{ sourceId: sources[0].id, quote }] });
+  }
   return { title: context.title || sources[0].name.replace(/\.[^.]+$/, ''),
     summary: '자료에서 관련 문장을 발췌했습니다. AI로 자료 사이의 관계를 분석한 결과가 아니며, 개인 역할과 판단 이유는 확인이 필요합니다.',
     claims, questions: [roleQ, decisionQ],
@@ -80,7 +92,11 @@ questions는 지금까지 답변하지 않은 가장 중요한 빈틈에 대한 
 본인 답변은 본인 진술이며 객관적 검증으로 표시하지 마세요. 답변에 포함된 문구를 원본 문서의 인용처럼 붙이지 마세요.
 답변 자체는 시스템에서 별도 본인 진술로 카드에 붙이므로 중복된 self claim을 생성하지 마세요.
 uncertainties는 아직 모르는 사항과 구체적인 다음 확인을 1~4개 기록하세요. 이미 답한 질문은 반복하지 마세요.
-활동 링크는 참고 메타데이터이며 URL의 내용을 읽었다고 주장하지 마세요. JSON 스키마에만 맞춰 응답하세요.`;
+GitHub 협업 기록이 있으면 API로 수집한 원문입니다. 커밋 메시지, PR 제목/본문, 변경 파일 경로를 연결하여 수행 업무를 구체적으로 정리하세요.
+정량 지표는 집계 원문을 그대로 인용하고 반드시 브랜치/기간/수집 범위 내 수치라는 조건을 붙이세요. 커밋 비중·변경 줄 수를 프로젝트 전체 기여율, 품질, 역량 점수로 바꾸지 마세요.
+파일 경로의 역할 후보는 추정이며 본인 확인 필요입니다. 커밋 author 계정은 입력된 계정과의 일치일 뿐 본인 인증이 아닙니다.
+커밋 원문 URL, PR URL을 수행 업무의 근거로 연결하세요. 수집 한계와 미수집 기록, 공동 작업을 명시하세요.
+활동 링크만 있고 GitHub 협업 기록 자료가 없으면 URL의 내용을 읽었다고 주장하지 마세요. JSON 스키마에만 맞춰 응답하세요.`;
 
 export class ProviderError extends Error { constructor(public code: string, message: string, public status = 502) { super(message); } }
 export async function analyze(input: AnalysisInput): Promise<AnalysisResponse> {

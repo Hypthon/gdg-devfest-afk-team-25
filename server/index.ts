@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inputSchema } from '../shared/model';
 import { analyze, ProviderError } from './analysis';
+import { githubInputSchema } from '../shared/github';
+import { importGitHub } from './github';
 
 const app = express();
 app.disable('x-powered-by');
@@ -34,6 +36,12 @@ app.post('/api/analyze', async (req, res, next) => {
   if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0]?.message || '입력 자료를 확인해주세요.' });
   active++;
   try { res.json(await analyze(parsed.data)); } catch (error) { next(error); } finally { active--; }
+});
+app.post('/api/github/import', async (req, res, next) => {
+  const parsed = githubInputSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0]?.message || '저장소와 계정을 확인해주세요.' });
+  active++;
+  try { res.json(await importGitHub(parsed.data)); } catch (error) { next(error); } finally { active--; }
 });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 4, fields: 0 } });
 app.post('/api/extract', upload.array('files', 4), async (req, res, next) => {

@@ -37,6 +37,10 @@ test('HTTP: rejects invalid input instead of returning a fabricated card', async
   const response = await fetch(`${base}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ context: exampleContext, sources: [] }) });
   assert.equal(response.status, 400); assert.ok((await response.json()).error);
 });
+test('HTTP: GitHub importer rejects non-GitHub links before any network request', async () => {
+  const response = await fetch(`${base}/api/github/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: 'http://127.0.0.1/private', username: 'alice' }) });
+  assert.equal(response.status, 400); assert.ok((await response.json()).error.includes('github.com'));
+});
 test('HTTP: extracts real UTF-8 text files', async () => {
   const text = '개인 작업: 발표 화면을 설계하고 사용자 테스트를 진행했습니다.';
   const response = await upload('개인 메모.md', text); assert.equal(response.status, 200);
