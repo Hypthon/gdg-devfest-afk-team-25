@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import { analyze, extractiveAnalysis, mergeAnswers, ProviderError } from '../server/analysis';
 import { exampleContext, exampleSources } from '../shared/examples';
 import { analysisSchema, inputSchema, safeUrl, toMarkdown, validateEvidence, type AnalysisInput } from '../shared/model';
+import { toPortfolioMarkdown } from '../shared/portfolio';
+
+test('portfolio export is usable before interview and leaves missing experience explicit', () => {
+  const input = fixture(), analysis = extractiveAnalysis(input);
+  analysis.claims = analysis.claims.filter(c => c.category !== 'learning');
+  const markdown = toPortfolioMarkdown(analysis, input.context, input.sources, 'extractive');
+  assert.ok(markdown.includes('## 담당 역할'));
+  assert.ok(markdown.includes('## 주요 수행 업무'));
+  assert.ok(markdown.includes('## 문제 해결과 의사결정'));
+  assert.ok(markdown.includes('## 결과와 정량 활동'));
+  assert.ok(markdown.includes('[보완 필요] 이번 작업에서 직접 배운 점'));
+  assert.ok(markdown.includes('체험용 가상 자료'));
+  assert.ok(markdown.includes('원문 발췌 기반'));
+  for (const claim of analysis.claims) assert.ok(markdown.includes(claim.text));
+});
 
 const fixture = (): AnalysisInput => ({ context: { ...exampleContext }, sources: exampleSources(), answers: [] });
 test('extractive mode uses actual input, not a prewritten example card', () => {
